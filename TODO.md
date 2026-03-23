@@ -23,7 +23,7 @@
 - [ ] Validar integridade dos dados retornados vs massa local
 
 ## Fase 4: Expansão de Recursos
-- [ ] Carts (Carrinhos) - CRUD e Checkouts
+- [x] Carts (Carrinhos) - CRUD e Checkouts
 - [ ] Users (Usuários) - CRUD e Perfis
 - [ ] Posts e Comments
 - [ ] Todos, Quotes, Recipes
