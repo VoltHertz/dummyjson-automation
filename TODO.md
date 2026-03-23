@@ -27,7 +27,7 @@
 - [x] Users (Usuários) - CRUD e Perfis
 - [x] Posts e Comments - CRUD completo
 - [x] Todos (Todos) - CRUD e Tarefas
-- [ ] Quotes (Citações) - CRUD e Validação
+- [x] Quotes (Citações) - GET operations
 - [ ] Recipes (Receitas) - CRUD e Validação
 
 ## Fase 5: Refinamento
