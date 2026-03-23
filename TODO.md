@@ -24,7 +24,7 @@
 
 ## Fase 4: Expansão de Recursos
 - [x] Carts (Carrinhos) - CRUD e Checkouts
-- [ ] Users (Usuários) - CRUD e Perfis
+- [x] Users (Usuários) - CRUD e Perfis
 - [ ] Posts e Comments
 - [ ] Todos, Quotes, Recipes
 
