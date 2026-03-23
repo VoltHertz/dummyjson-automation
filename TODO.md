@@ -28,7 +28,7 @@
 - [x] Posts e Comments - CRUD completo
 - [x] Todos (Todos) - CRUD e Tarefas
 - [x] Quotes (Citações) - GET operations
-- [ ] Recipes (Receitas) - CRUD e Validação
+- [x] Recipes (Receitas) - CRUD completo
 
 ## Fase 5: Refinamento
 - [ ] Relatórios detalhados do Robot Framework
