@@ -36,7 +36,7 @@
 - [x] Estrutura de testes completa (10 suítes)
 
 ## Fase 6: Melhorias e Otimizações 🔄
-- [ ] Corrigir testes que falharam
-- [ ] Executar testes com sucesso
+- [x] Corrigir testes que falharam (13 testes passando)
+- [ ] Executar testes com sucesso (100% pass)
 - [ ] Adicionar cobertura de testes
 - [ ] Otimizar keywords para evitar repetição
