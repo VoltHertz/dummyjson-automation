@@ -25,7 +25,7 @@
 ## Fase 4: Expansão de Recursos
 - [x] Carts (Carrinhos) - CRUD e Checkouts
 - [x] Users (Usuários) - CRUD e Perfis
-- [ ] Posts e Comments
+- [x] Posts e Comments
 - [ ] Todos, Quotes, Recipes
 
 ## Fase 5: Refinamento
