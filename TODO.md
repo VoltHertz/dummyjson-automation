@@ -12,7 +12,7 @@
 ## Fase 2: Operações de Escrita ✅
 - [x] Implementar keywords de POST /products/add
 - [x] Implementar keywords de PUT/PATCH /products/{id}
-- [x] Implementar keywords of DELETE /products/{id}
+- [x] Implementar keys of DELETE /products/{id}
 - [x] Testes de criação com dados válidos
 - [x] Testes de atualização parcial e completa
 - [x] Testes de deleção com validação de flag
