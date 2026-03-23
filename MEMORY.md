@@ -9,22 +9,23 @@
 4. ✅ **Users** - GET, POST, PUT, PATCH, DELETE com validação de perfis completos
 5. ✅ **Posts** - GET, POST, PUT, PATCH, DELETE com validação de tags e reactions
 6. ✅ **Comments** - GET por Post ID com validação de comentários
+7. ✅ **Todos** - GET, POST, PUT, PATCH, DELETE com validação de status completed
 
 ### Estrutura do Projeto
 - **Arquitetura:** Decoupled com Resources separados por funcionalidade
-- **Testes:** Suítes organizadas por funcionalidade (01-07)
+- **Testes:** Suítes organizadas por funcionalidade (01-08)
 - **CI/CD:** GitHub Actions configurado com execução automática
 - **Massa de Dados:** 8 arquivos JSON completos baixados do repositório oficial
 
 ### Git Commits Principais
+- `90fc48b` - Chore: Atualizar TODO.md com progresso de Todos
+- `1e798e1` - Feat: Implementar funcionalidade de Todos (CRUD completo)
+- `a625338` - Chore: Atualizar MEMORY.md com histórico completo
 - `be8c3de` - Chore: Atualizar README com progresso de Posts e Comments
 - `ecfeb7c` - Feat: Implementar funcionalidade de Posts e Comments (CRUD completo)
-- `e44de06` - Feat: Implementar funcionalidade de Users (CRUD completo)
-- `e4ba828` - Chore: Atualizar README e TODO com progresso da Fase 2
 
 ### Próximas Etapas
-- Implementar funcionalidade de Todos (Todos)
-- Implementar funcionalidade de Quotes
-- Implementar funcionalidade de Recipes
+- Implementar funcionalidade de Quotes (Citações)
+- Implementar funcionalidade de Recipes (Receitas)
 - Adicionar relatórios detalhados do Robot Framework
 - Implementar execução paralela de testes
