@@ -16,8 +16,9 @@ Projeto de automação de testes funcionais para a API [DummyJSON](https://dummy
 - ✅ Users (GET e CRUD completo)
 - ✅ Posts e Comments (GET e CRUD completo)
 - ✅ Todos (GET e CRUD completo)
+- ✅ Quotes (GET operations)
 - 🔄 Massa de dados completa baixada
-- ⏳ Quotes, Recipes
+- ⏳ Recipes
 
 ## Como Executar
 ```bash
