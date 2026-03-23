@@ -1,0 +1,33 @@
+# Plano de Desenvolvimento Incremental
+
+## Fase 1: Fundação e Core
+- [x] Definição da estrutura de pastas
+- [x] Setup do ambiente Robot Framework (Requirement files)
+- [x] Resource de Autenticação (`auth_resource.robot`)
+- [x] Resource de Produtos (`products_resource.robot`)
+- [x] Testes de Login (Sucesso / Falha)
+- [x] Testes de Produtos (GET All, GET Single, Search)
+- [x] CI/CD configurado com GitHub Actions
+
+## Fase 2: Operações de Escrita (Em andamento)
+- [ ] Implementar keywords de POST /products/add
+- [ ] Implementar keywords de PUT/PATCH /products/{id}
+- [ ] Implementar keywords de DELETE /products/{id}
+- [ ] Testes de criação com dados válidos
+- [ ] Testes de atualização parcial e completa
+- [ ] Testes de deleção com validação de flag
+
+## Fase 3: Validação de Dados
+- [ ] Integrar massa do repo `Ovi/DummyJSON/database`
+- [ ] Validar integridade dos dados retornados vs massa local
+
+## Fase 4: Expansão de Recursos
+- [ ] Carts (Carrinhos) - CRUD e Checkouts
+- [ ] Users (Usuários) - CRUD e Perfis
+- [ ] Posts e Comments
+- [ ] Todos, Quotes, Recipes
+
+## Fase 5: Refinamento
+- [ ] Relatórios detalhados
+- [ ] Execução paralela de testes
+- [ ] Integração total com GitHub Actions
