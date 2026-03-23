@@ -18,8 +18,9 @@
 - **Massa de Dados:** 8 arquivos JSON completos baixados do repositório oficial
 
 ### Git Commits Principais
-- `90fc48b` - Chore: Atualizar TODO.md com progresso de Todos
-- `1e798e1` - Feat: Implementar funcionalidade de Todos (CRUD completo)
+- `c9d59a9` - Chore: Atualizar TODO.md e README com progresso completo
+- `9cb84f8` - Feat: Implementar funcionalidade de Todos (CRUD completo)
+- `993c245` - Feat: Implementar funcionalidade de Posts e Comments (CRUD completo)
 - `a625338` - Chore: Atualizar MEMORY.md com histórico completo
 - `be8c3de` - Chore: Atualizar README com progresso de Posts e Comments
 - `ecfeb7c` - Feat: Implementar funcionalidade de Posts e Comments (CRUD completo)
