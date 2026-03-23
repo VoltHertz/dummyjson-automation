@@ -9,14 +9,17 @@ Projeto de automação de testes funcionais para a API [DummyJSON](https://dummy
 - `docs/`: Documentação da API e guias
 - `.github/workflows/`: Pipeline de CI/CD
 
+## Status Atual
+- ✅ Autenticação (Login)
+- ✅ Produtos (GET e CRUD completo)
+- 🔄 Massa de dados completa baixada
+- ⏳ Carts, Users, Posts, etc.
+
 ## Como Executar
 ```bash
 pip install -r requirements.txt
 robot -d results tests/
 ```
 
-## Status
-- ✅ Autenticação (Login)
-- ✅ Produtos (GET All, GET Single, Search)
-- 🔄 Produtos (POST, PUT, PATCH, DELETE)
-- ⏳ Carts, Users, Posts, etc.
+## Planejamento
+Ver `PLANNING.md` para a visão estratégica completa.

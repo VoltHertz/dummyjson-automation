@@ -1,6 +1,6 @@
 # Plano de Desenvolvimento Incremental
 
-## Fase 1: Fundação e Core
+## Fase 1: Fundação e Core ✅
 - [x] Definição da estrutura de pastas
 - [x] Setup do ambiente Robot Framework (Requirement files)
 - [x] Resource de Autenticação (`auth_resource.robot`)
@@ -9,16 +9,17 @@
 - [x] Testes de Produtos (GET All, GET Single, Search)
 - [x] CI/CD configurado com GitHub Actions
 
-## Fase 2: Operações de Escrita (Em andamento)
-- [ ] Implementar keywords de POST /products/add
-- [ ] Implementar keywords de PUT/PATCH /products/{id}
-- [ ] Implementar keywords de DELETE /products/{id}
-- [ ] Testes de criação com dados válidos
-- [ ] Testes de atualização parcial e completa
-- [ ] Testes de deleção com validação de flag
+## Fase 2: Operações de Escrita ✅
+- [x] Implementar keywords de POST /products/add
+- [x] Implementar keywords de PUT/PATCH /products/{id}
+- [x] Implementar keywords de DELETE /products/{id}
+- [x] Testes de criação com dados válidos
+- [x] Testes de atualização parcial e completa
+- [x] Testes de deleção com validação de flag
 
-## Fase 3: Validação de Dados
+## Fase 3: Validação de Dados 🔄
 - [ ] Integrar massa do repo `Ovi/DummyJSON/database`
+- [x] Baixar massa completa (8 arquivos JSON)
 - [ ] Validar integridade dos dados retornados vs massa local
 
 ## Fase 4: Expansão de Recursos
