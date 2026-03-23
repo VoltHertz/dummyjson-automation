@@ -22,10 +22,10 @@
 - [x] Integrar massa do repo `Ovi/DummyJSON/database`
 - [ ] Validar integridade dos dados retornados vs massa local
 
-## Fase 4: Expansão de Recursos 🔄
+## Fase 4: Expansão de Recursos ✅
 - [x] Carts (Carrinhos) - CRUD e Checkouts
 - [x] Users (Usuários) - CRUD e Perfis
-- [x] Posts e Comments
+- [x] Posts e Comments - CRUD completo
 - [x] Todos (Todos) - CRUD e Tarefas
 - [ ] Quotes (Citações) - CRUD e Validação
 - [ ] Recipes (Receitas) - CRUD e Validação
