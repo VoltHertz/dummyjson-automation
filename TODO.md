@@ -26,7 +26,7 @@
 - [x] Carts (Carrinhos) - CRUD e Checkouts
 - [x] Users (Usuários) - CRUD e Perfis
 - [x] Posts e Comments
-- [ ] Todos (Todos) - CRUD e Tarefas
+- [x] Todos (Todos) - CRUD e Tarefas
 - [ ] Quotes (Citações) - CRUD e Validação
 - [ ] Recipes (Receitas) - CRUD e Validação
 
