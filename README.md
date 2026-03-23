@@ -12,8 +12,9 @@ Projeto de automação de testes funcionais para a API [DummyJSON](https://dummy
 ## Status Atual
 - ✅ Autenticação (Login)
 - ✅ Produtos (GET e CRUD completo)
+- ✅ Carts (GET e CRUD completo)
 - 🔄 Massa de dados completa baixada
-- ⏳ Carts, Users, Posts, etc.
+- ⏳ Users, Posts, Comments, etc.
 
 ## Como Executar
 ```bash
