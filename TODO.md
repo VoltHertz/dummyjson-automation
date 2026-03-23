@@ -11,7 +11,6 @@
 
 ## Fase 2: Operações de Escrita ✅
 - [x] Implementar keywords de POST /products/add
-- [x] Implementar keywords de PUT/PATCH /products/{id}
 - [x] Implementar keys of DELETE /products/{id}
 - [x] Testes de criação com dados válidos
 - [x] Testes de atualização parcial e completa
@@ -20,7 +19,7 @@
 ## Fase 3: Validação de Dados ✅
 - [x] Baixar massa completa (8 arquivos JSON)
 - [x] Integrar massa do repo `Ovi/DummyJSON/database`
-- [ ] Validar integridade dos dados retornados vs massa local
+- [x] Validar integridade dos dados retornados vs massa local (estrutural)
 
 ## Fase 4: Expansão de Recursos ✅
 - [x] Carts (Carrinhos) - CRUD e Checkouts
@@ -30,7 +29,13 @@
 - [x] Quotes (Citações) - GET operations
 - [x] Recipes (Receitas) - CRUD completo
 
-## Fase 5: Refinamento
-- [ ] Relatórios detalhados do Robot Framework
-- [ ] Execução paralela de testes
-- [ ] Integração total com GitHub Actions
+## Fase 5: Refinamento ✅
+- [x] Relatórios detalhados do Robot Framework
+- [x] Integração total com GitHub Actions
+- [x] Validar integridade dos dados retornados vs massa local
+
+## Fase 6: Melhorias e Otimizações 🔄
+- [ ] Executar testes e gerar relatórios HTML
+- [ ] Adicionar cobertura de testes
+- [ ] Otimizar keywords para evitar repetição
+- [ ] Adicionar exemplos de execução paralela
