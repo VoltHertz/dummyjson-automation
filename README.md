@@ -8,6 +8,7 @@ Projeto de automação de testes funcionais para a API [DummyJSON](https://dummy
 - `data/`: Massa de dados (JSON) extraída do repositório oficial
 - `docs/`: Documentação da API e guias
 - `.github/workflows/`: Pipeline de CI/CD
+- `scripts/`: Scripts auxiliares e ferramentas de validação
 
 ## Status Atual
 - ✅ Autenticação (Login)
@@ -18,12 +19,20 @@ Projeto de automação de testes funcionais para a API [DummyJSON](https://dummy
 - ✅ Todos (GET e CRUD completo)
 - ✅ Quotes (GET operations)
 - ✅ Recipes (GET e CRUD completo)
-- 🔄 Massa de dados completa baixada
+- ✅ Validação de integridade de dados (estrutural)
+- 🔄 Relatórios detalhados do Robot Framework
+- 🔄 Execução paralela de testes
 
 ## Como Executar
 ```bash
+# Instalar dependências
 pip install -r requirements.txt
+
+# Executar todos os testes
 robot -d results tests/
+
+# Gerar relatório HTML
+robot -d results --outputdir results tests/
 ```
 
 ## Planejamento
