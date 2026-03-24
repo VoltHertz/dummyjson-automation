@@ -14,9 +14,10 @@ Fazer Login
 Obter Usuário Da Massa Local
     [Arguments]    ${username}
     ${users}    Carregar Json Da Massa    users.json
-    ${user}    Evaluate    next((item for item in $users if item["username"] == $username), None)
-    Should Not Be Equal    ${user}    ${NONE}
-    RETURN    ${user}
+    FOR    ${user}    IN    @{users}
+        IF    '${user}[username]' == '${username}'    RETURN    ${user}
+    END
+    Fail    Usuário ${username} não encontrado na massa local.
 
 Resposta De Login Deve Ser Válida
     [Arguments]    ${response}    ${username}
