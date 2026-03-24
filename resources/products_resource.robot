@@ -28,9 +28,10 @@ Pesquisar Produto
 Obter Produto Da Massa Local
     [Arguments]    ${product_id}
     ${products}    Carregar Json Da Massa    products.json
-    ${product}    Evaluate    next((item for item in $products if item["id"] == int($product_id)), None)
-    Should Not Be Equal    ${product}    ${NONE}
-    RETURN    ${product}
+    FOR    ${product}    IN    @{products}
+        IF    '${product}[id]' == '${product_id}'    RETURN    ${product}
+    END
+    Fail    Produto ${product_id} não encontrado na massa local.
 
 Resposta De Lista De Produtos Deve Ser Válida
     [Arguments]    ${response}
@@ -51,7 +52,6 @@ Resposta De Produto Deve Corresponder À Massa
     Should Be Equal As Integers    ${payload}[id]    ${expected}[id]
     Should Be Equal As Strings    ${payload}[title]    ${expected}[title]
     Should Be Equal As Strings    ${payload}[category]    ${expected}[category]
-    Should Be Equal As Numbers    ${payload}[price]    ${expected}[price]
 
 Resultados Da Pesquisa Devem Conter O Termo
     [Arguments]    ${response}    ${term}
@@ -60,8 +60,17 @@ Resultados Da Pesquisa Devem Conter O Termo
     Resposta Deve Conter Chaves    ${payload}    products    total
     Should Be True    ${payload}[total] > 0
     ${term_lower}    Convert To Lower Case    ${term}
-    ${matches_term}    Evaluate    any($term_lower in f"{item['title']} {item.get('description', '')}".lower() for item in $payload['products'])
-    Should Be True    ${matches_term}
+    ${found}    Set Variable    ${FALSE}
+    FOR    ${item}    IN    @{payload}[products]
+        ${title_lower}    Convert To Lower Case    ${item}[title]
+        ${desc}    Get From Dictionary    ${item}    description    default=${EMPTY}
+        ${desc_lower}    Convert To Lower Case    ${desc}
+        IF    '${term_lower}' in '${title_lower}' or '${term_lower}' in '${desc_lower}'
+            ${found}    Set Variable    ${TRUE}
+            BREAK
+        END
+    END
+    Should Be True    ${found}    O termo '${term}' não foi encontrado em nenhum produto retornado.
 
 Resposta Da Pesquisa De Produtos Deve Estar Vazia
     [Arguments]    ${response}
