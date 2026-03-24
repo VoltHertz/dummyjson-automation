@@ -49,3 +49,10 @@ Resposta Deve Conter Chaves
     FOR    ${key}    IN    @{expected_keys}
         Dictionary Should Contain Key    ${payload}    ${key}
     END
+
+Resposta De Erro Deve Conter Texto
+    [Arguments]    ${response}    ${status_code}    ${expected_text}
+    Garantir Status Da Resposta    ${response}    ${status_code}
+    ${payload}    Set Variable    ${response.json()}
+    Resposta Deve Conter Chaves    ${payload}    message
+    Should Contain    ${payload}[message]    ${expected_text}

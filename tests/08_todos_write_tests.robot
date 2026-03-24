@@ -1,52 +1,43 @@
 *** Settings ***
+Documentation    Suite de escrita e simulacao de CRUD de todos na API DummyJSON.
 Resource    ../resources/common.resource
-Resource    ../resources/todos_resource.robot
 Resource    ../resources/todos_write_resource.robot
 Suite Setup    Criar Sessão DummyJSON
+Test Tags    todos    write    regression
 
 *** Test Cases ***
-Listar Todos com Sucesso
-    ${res}    Listar Todos os Todos
-    Status Should Be    200    ${res}
-    Should Be True    ${res.json()}[total] > 0
+Criar Todo Com Sucesso
+    [Tags]    smoke    positive
+    [Documentation]    Valida a criação de um novo todo.
+    ${todo_title}    Gerar Título De Todo De Teste    Test Robot Todo
+    ${response}    Adicionar Todo    ${todo_title}    1
+    Resposta De Escrita De Todo Deve Ser Válida    ${response}    ${todo_title}    1
 
-Buscar Todo Específico
-    ${res}    Buscar Todo Específico    1
-    Status Should Be    200    ${res}
-    Dictionary Should Contain Key    ${res.json()}[todo]
-
-Buscar Todo Aleatório
-    ${res}    Buscar Todo Aleatório
-    Status Should Be    200    ${res}
-    Dictionary Should Contain Key    ${res.json()}[todo]
-
-Buscar Todos do Usuário
-    ${res}    Buscar Todos do Usuário    1
-    Status Should Be    200    ${res}
-    Should Be True    ${res.json()}[total] >= 0
-
-Adicionar Todo com Sucesso
-    [Documentation]    Valida a criação de um novo todo
-    ${response}    Adicionar Todo    Test Robot Todo    1
-    Status Should Be    200    ${response}
-    Dictionary Should Contain Key    ${response.json()}[id]
-    Should Be Equal As Strings    ${response.json()}[todo]    Test Robot Todo
-    Should Be Equal As Numbers    ${response.json()}[userId]    1
-
-Atualizar Status do Todo
-    [Documentation]    Valida a atualização do status completed de um todo
-    ${create_res}    Adicionar Todo    Todo Incompleto    1
+Atualizar Todo Completo
+    [Tags]    positive
+    [Documentation]    Valida a atualização completa de uma tarefa.
+    ${todo_title}    Gerar Título De Todo De Teste    Todo Completo
+    ${create_res}    Adicionar Todo    ${todo_title}    1    ${FALSE}
     ${todo_id}    Set Variable    ${create_res.json()}[id]
-    ${update_data}    Create Dictionary    completed=true
-    ${update_res}    Atualizar Todo Parcialmente    ${todo_id}    ${update_data}
-    Status Should Be    200    ${update_res}
-    Should Be True    ${update_res.json()}[completed]
+    ${update_data}    Montar Payload De Todo    Todo Completo Atualizado    1    ${TRUE}
+    ${update_res}    Atualizar Todo    ${todo_id}    ${update_data}
+    Resposta De Escrita De Todo Deve Ser Válida    ${update_res}    Todo Completo Atualizado    1    ${TRUE}
 
-Deletar Todo e Validar
-    [Documentation]    Valida a deleção de um todo e a flag isDeleted
-    ${create_res}    Adicionar Todo    Todo Para Deletar    1
+Atualizar Status Do Todo
+    [Tags]    positive
+    [Documentation]    Valida a atualização parcial do status completed.
+    ${todo_title}    Gerar Título De Todo De Teste    Todo Incompleto
+    ${create_res}    Adicionar Todo    ${todo_title}    1    ${FALSE}
+    ${todo_id}    Set Variable    ${create_res.json()}[id]
+    ${update_data}    Create Dictionary    completed=${TRUE}
+    ${update_res}    Atualizar Todo Parcialmente    ${todo_id}    ${update_data}
+    Resposta De Escrita De Todo Deve Ser Válida    ${update_res}    ${todo_title}    ${NONE}    ${TRUE}
+
+Deletar Todo E Validar
+    [Tags]    positive
+    [Documentation]    Valida a deleção lógica de uma tarefa.
+    ${todo_title}    Gerar Título De Todo De Teste    Todo Para Deletar
+    ${create_res}    Adicionar Todo    ${todo_title}    1
     ${todo_id}    Set Variable    ${create_res.json()}[id]
     ${delete_res}    Deletar Todo    ${todo_id}
-    Status Should Be    200    ${delete_res}
-    Dictionary Should Contain Key    ${delete_res.json()}[isDeleted]
-    Should Be True    ${delete_res.json()}[isDeleted]
+    Resposta De Exclusão De Todo Deve Ser Válida    ${delete_res}    ${todo_title}

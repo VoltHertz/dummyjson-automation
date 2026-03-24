@@ -6,16 +6,16 @@ Suite Setup    Criar Sessão DummyJSON
 Test Tags    products    write    regression
 
 *** Test Cases ***
-Criar Produto com Sucesso
+Criar Produto Com Sucesso
     [Tags]    smoke    positive
-    [Documentation]    Valida a criacao de um novo produto.
+    [Documentation]    Valida a criação de um novo produto com payload mínimo.
     ${title}    Gerar Título De Produto De Teste    Produto Teste Robot Framework
     ${response}    Adicionar Produto    ${title}
     Resposta De Escrita De Produto Deve Ser Válida    ${response}    ${title}
 
 Atualizar Produto Completo
     [Tags]    positive
-    [Documentation]    Valida a atualizacao completa de um produto.
+    [Documentation]    Valida a atualização completa de um produto.
     ${original_title}    Gerar Título De Produto De Teste    Produto Antigo
     ${create_res}    Adicionar Produto    ${original_title}
     ${product_id}    Set Variable    ${create_res.json()}[id]
@@ -25,7 +25,7 @@ Atualizar Produto Completo
 
 Atualizar Produto Parcialmente
     [Tags]    positive
-    [Documentation]    Valida a atualizacao parcial de um produto.
+    [Documentation]    Valida a atualização parcial de um produto.
     ${original_title}    Gerar Título De Produto De Teste    Produto Original
     ${create_res}    Adicionar Produto    ${original_title}
     ${product_id}    Set Variable    ${create_res.json()}[id]
@@ -33,9 +33,9 @@ Atualizar Produto Parcialmente
     ${update_res}    Atualizar Produto Parcialmente    ${product_id}    ${update_data}
     Resposta De Escrita De Produto Deve Ser Válida    ${update_res}    ${original_title}    299.99
 
-Deletar Produto e Validar
+Deletar Produto E Validar
     [Tags]    positive
-    [Documentation]    Valida a delecao de um produto e a flag isDeleted.
+    [Documentation]    Valida a deleção de um produto e a flag de remoção lógica.
     ${title}    Gerar Título De Produto De Teste    Produto Para Deletar
     ${create_res}    Adicionar Produto    ${title}
     ${product_id}    Set Variable    ${create_res.json()}[id]

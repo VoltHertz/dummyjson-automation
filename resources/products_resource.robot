@@ -15,14 +15,14 @@ Listar Todos Os Produtos
     RETURN    ${response}
 
 Buscar Produto Por ID
-    [Arguments]    ${id}
-    ${response}    Executar Requisição DummyJSON    GET    /products/${id}
+    [Arguments]    ${id}    ${expected_status}=any
+    ${response}    Executar Requisição DummyJSON    GET    /products/${id}    expected_status=${expected_status}
     RETURN    ${response}
 
 Pesquisar Produto
     [Arguments]    ${query}
     ${params}    Create Dictionary    q=${query}
-    ${response}    Executar Requisição DummyJSON    GET    /products/search    params=${params}
+    ${response}    Executar Requisição DummyJSON    GET    /products/search    expected_status=any    params=${params}
     RETURN    ${response}
 
 Obter Produto Da Massa Local
@@ -62,3 +62,15 @@ Resultados Da Pesquisa Devem Conter O Termo
     ${term_lower}    Convert To Lower Case    ${term}
     ${matches_term}    Evaluate    any($term_lower in f"{item['title']} {item.get('description', '')}".lower() for item in $payload['products'])
     Should Be True    ${matches_term}
+
+Resposta Da Pesquisa De Produtos Deve Estar Vazia
+    [Arguments]    ${response}
+    Garantir Status Da Resposta    ${response}    200
+    ${payload}    Set Variable    ${response.json()}
+    Resposta Deve Conter Chaves    ${payload}    products    total    skip    limit
+    Should Be Equal As Integers    ${payload}[total]    0
+    Should Be Empty    ${payload}[products]
+
+Resposta De Produto Não Encontrado Deve Ser Válida
+    [Arguments]    ${response}
+    Resposta De Erro Deve Conter Texto    ${response}    404    not found

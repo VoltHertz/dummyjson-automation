@@ -1,40 +1,43 @@
 *** Settings ***
+Documentation    Suite de escrita e simulacao de CRUD de recipes na API DummyJSON.
 Resource    ../resources/common.resource
-Resource    ../resources/recipes_resource.robot
 Resource    ../resources/recipes_write_resource.robot
 Suite Setup    Criar Sessão DummyJSON
+Test Tags    recipes    write    regression
 
 *** Test Cases ***
-Adicionar Recipe com Sucesso
-    [Documentation]    Valida a criação de uma nova recipe
-    ${response}    Adicionar Recipe    Test Robot Recipe
-    Status Should Be    200    ${response}
-    Dictionary Should Contain Key    ${response.json()}[id]
-    Should Be Equal As Strings    ${response.json()}[name]    Test Robot Recipe
+Adicionar Recipe Com Sucesso
+    [Tags]    smoke    positive
+    [Documentation]    Valida a criação de uma nova receita.
+    ${recipe_name}    Gerar Nome De Recipe De Teste    Test Robot Recipe
+    ${response}    Adicionar Recipe    ${recipe_name}
+    Resposta De Escrita De Recipe Deve Ser Válida    ${response}    ${recipe_name}
 
 Atualizar Recipe Parcialmente
-    [Documentation]    Valida a atualização parcial de uma recipe (PATCH)
-    ${create_res}    Adicionar Recipe    Update Recipe
+    [Tags]    positive
+    [Documentation]    Valida a atualização parcial de uma recipe.
+    ${recipe_name}    Gerar Nome De Recipe De Teste    Update Recipe
+    ${create_res}    Adicionar Recipe    ${recipe_name}
     ${recipe_id}    Set Variable    ${create_res.json()}[id]
     ${update_data}    Create Dictionary    name=Recipe Atualizada
     ${update_res}    Atualizar Recipe Parcialmente    ${recipe_id}    ${update_data}
-    Status Should Be    200    ${update_res}
-    Should Be Equal As Strings    ${update_res.json()}[name]    Recipe Atualizada
+    Resposta De Escrita De Recipe Deve Ser Válida    ${update_res}    Recipe Atualizada
 
 Atualizar Recipe Completo
-    [Documentation]    Valida a atualização completa de uma recipe (PUT)
-    ${create_res}    Adicionar Recipe    Old Recipe
+    [Tags]    positive
+    [Documentation]    Valida a atualização completa de uma recipe.
+    ${recipe_name}    Gerar Nome De Recipe De Teste    Old Recipe
+    ${create_res}    Adicionar Recipe    ${recipe_name}
     ${recipe_id}    Set Variable    ${create_res.json()}[id]
-    ${update_data}    Create Dictionary    name=Nova Recipe Name difficulty=Easy
+    ${update_data}    Montar Payload De Recipe    Nova Recipe Name    Easy
     ${update_res}    Atualizar Recipe    ${recipe_id}    ${update_data}
-    Status Should Be    200    ${update_res}
-    Should Be Equal As Strings    ${update_res.json()}[name]    Nova Recipe Name
+    Resposta De Escrita De Recipe Deve Ser Válida    ${update_res}    Nova Recipe Name    Easy
 
-Deletar Recipe e Validar
-    [Documentation]    Valida a deleção de uma recipe e a flag isDeleted
-    ${create_res}    Adicionar Recipe    Recipe Para Deletar
+Deletar Recipe E Validar
+    [Tags]    positive
+    [Documentation]    Valida a deleção lógica de uma recipe.
+    ${recipe_name}    Gerar Nome De Recipe De Teste    Recipe Para Deletar
+    ${create_res}    Adicionar Recipe    ${recipe_name}
     ${recipe_id}    Set Variable    ${create_res.json()}[id]
     ${delete_res}    Deletar Recipe    ${recipe_id}
-    Status Should Be    200    ${delete_res}
-    Dictionary Should Contain Key    ${delete_res.json()}[isDeleted]
-    Should Be True    ${delete_res.json()}[isDeleted]
+    Resposta De Exclusão De Recipe Deve Ser Válida    ${delete_res}    ${recipe_name}
