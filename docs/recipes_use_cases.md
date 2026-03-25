@@ -1,24 +1,96 @@
 # Recipes
 
-## Descrição Geral
-Documenta a funcionalidade de receitas da DummyJSON, cobrindo leitura, filtros de busca, tag e meal type, validação contra massa local e operações simuladas de CRUD.
+## Escopo
+Documenta leitura e escrita simulada de recipes, incluindo filtros por busca, tag, meal type e guardas de payload.
 
-## Casos de Uso
-| ID | Tipo | Caso de uso | Pré-condições | Pós-condições | Testes mapeados | Cobertura |
-| --- | --- | --- | --- | --- | --- | --- |
-| RECIPE-01 | Positivo | Listar recipes | Sessão HTTP criada | Retorna `200` com coleção paginada de receitas | `tests/10_recipes_tests.robot` -> `Listar Recipes Com Sucesso` | Coberto |
-| RECIPE-02 | Positivo | Buscar recipe por ID | Sessão HTTP criada e receita existente na massa local | Retorna `200` com dados aderentes ao fixture | `tests/10_recipes_tests.robot` -> `Buscar Recipe Específica` | Coberto |
-| RECIPE-03 | Positivo | Buscar recipes por texto | Sessão HTTP criada | Retorna `200` com resultados coerentes com o termo pesquisado | `tests/10_recipes_tests.robot` -> `Buscar Recipes Por Busca` | Coberto |
-| RECIPE-04 | Negativo | Buscar recipes sem resultado | Sessão HTTP criada | Retorna `200` com coleção vazia e `total=0` | `tests/10_recipes_tests.robot` -> `Buscar Recipes Sem Resultado` | Coberto |
-| RECIPE-05 | Positivo | Buscar recipes por tag | Sessão HTTP criada | Retorna `200` com coleção filtrada por tag | `tests/10_recipes_tests.robot` -> `Buscar Recipes Por Tag` | Coberto |
-| RECIPE-06 | Positivo | Buscar recipes por meal type | Sessão HTTP criada | Retorna `200` com coleção filtrada por tipo de refeição | `tests/10_recipes_tests.robot` -> `Buscar Recipes Por Meal` | Coberto |
-| RECIPE-07 | Negativo | Buscar recipe inexistente | Sessão HTTP criada | Retorna `404` com mensagem de não encontrado | `tests/10_recipes_tests.robot` -> `Buscar Recipe Inexistente` | Coberto |
-| RECIPE-08 | Positivo | Criar recipe | Sessão HTTP criada e payload válido | Retorna `200` com `id` e `name` | `tests/10_recipes_write_tests.robot` -> `Adicionar Recipe Com Sucesso` | Coberto |
-| RECIPE-09 | Positivo | Atualizar recipe parcialmente | Recipe criada no contexto do teste | Retorna `200` com o campo alterado | `tests/10_recipes_write_tests.robot` -> `Atualizar Recipe Parcialmente` | Coberto |
-| RECIPE-10 | Positivo | Atualizar recipe completa | Recipe criada no contexto do teste | Retorna `200` com `name` e `difficulty` atualizados | `tests/10_recipes_write_tests.robot` -> `Atualizar Recipe Completo` | Coberto |
-| RECIPE-11 | Positivo | Deletar recipe | Recipe criada no contexto do teste | Retorna `200` com `isDeleted=true` | `tests/10_recipes_write_tests.robot` -> `Deletar Recipe E Validar` | Coberto |
+## Endpoints Cobertos
+- `GET /recipes`
+- `GET /recipes/{id}`
+- `GET /recipes/search?q={query}`
+- `GET /recipes/tag/{tag}`
+- `GET /recipes/meal-type/{mealType}`
+- `POST /recipes/add`
+- `PUT /recipes/{id}`
+- `PATCH /recipes/{id}`
+- `DELETE /recipes/{id}`
 
-## Lacunas Identificadas na Revisão
-- Antes da revisão, faltavam cenário negativo por ID inexistente e busca sem resultados.
-- As validações de leitura e escrita foram padronizadas e conectadas ao fixture local.
-- Situação final: sem lacunas abertas para os casos de uso documentados.
+## Fluxos Principais (Happy Path)
+### RECIPE-HP-01 - Listar recipes com paginacao controlada
+- Pre-condicoes: sessao HTTP criada.
+- Passos: consultar `/recipes` com `limit=5` e `skip=5`; validar `200`; validar estrutura.
+- Pos-condicoes: resposta contem `recipes`, `total`, `limit`, `skip` e itens com `name`, `cuisine` e `difficulty`.
+- Teste mapeado: `tests/10_recipes_tests.robot` -> `Listar Recipes Com Paginação Controlada`.
+
+### RECIPE-HP-02 - Buscar recipe por ID
+- Pre-condicoes: sessao HTTP criada; recipe `id=1` presente na massa local.
+- Passos: consultar `/recipes/1`; validar `200`; comparar com fixture local.
+- Pos-condicoes: `name`, `cuisine` e `difficulty` permanecem aderentes ao fixture.
+- Teste mapeado: `tests/10_recipes_tests.robot` -> `Buscar Recipe Específica`.
+
+## Fluxos Alternativos
+### RECIPE-ALT-01 - Buscar recipes por termo textual
+- Pre-condicoes: sessao HTTP criada; termo nao vazio.
+- Passos: consultar `/recipes/search?q=Pizza`; validar `200`; verificar aderencia em `name` ou `cuisine`.
+- Pos-condicoes: ao menos uma recipe coerente com o termo e retornada.
+- Teste mapeado: `tests/10_recipes_tests.robot` -> `Buscar Recipes Por Busca`.
+
+### RECIPE-ALT-02 - Filtrar recipes por tag
+- Pre-condicoes: sessao HTTP criada; tag `Italian` existente.
+- Passos: consultar `/recipes/tag/Italian`; validar `200`; verificar aderencia da tag.
+- Pos-condicoes: todos os itens retornados contem a tag solicitada.
+- Teste mapeado: `tests/10_recipes_tests.robot` -> `Buscar Recipes Por Tag`.
+
+### RECIPE-ALT-03 - Filtrar recipes por meal type
+- Pre-condicoes: sessao HTTP criada; meal type `Dinner` existente.
+- Passos: consultar `/recipes/meal-type/Dinner`; validar `200`; verificar aderencia de `mealType`.
+- Pos-condicoes: todos os itens retornados contem o meal type solicitado.
+- Teste mapeado: `tests/10_recipes_tests.robot` -> `Buscar Recipes Por Meal`.
+
+### RECIPE-ALT-04 - Criar recipe
+- Pre-condicoes: sessao HTTP criada; `name` valido.
+- Passos: enviar `POST /recipes/add`.
+- Pos-condicoes: resposta contem `id` e `name`.
+- Teste mapeado: `tests/10_recipes_write_tests.robot` -> `Adicionar Recipe Com Sucesso`.
+
+### RECIPE-ALT-05 - Atualizar recipe parcialmente
+- Pre-condicoes: recipe criada no contexto do teste.
+- Passos: enviar `PATCH /recipes/{id}` alterando `name`.
+- Pos-condicoes: resposta reflete a alteracao parcial.
+- Teste mapeado: `tests/10_recipes_write_tests.robot` -> `Atualizar Recipe Parcialmente`.
+
+### RECIPE-ALT-06 - Atualizar recipe completa
+- Pre-condicoes: recipe criada no contexto do teste.
+- Passos: enviar `PUT /recipes/{id}` com `name` e `difficulty`.
+- Pos-condicoes: resposta reflete os campos atualizados.
+- Teste mapeado: `tests/10_recipes_write_tests.robot` -> `Atualizar Recipe Completo`.
+
+### RECIPE-ALT-07 - Deletar recipe
+- Pre-condicoes: recipe criada no contexto do teste.
+- Passos: enviar `DELETE /recipes/{id}`.
+- Pos-condicoes: resposta contem `isDeleted=true`.
+- Teste mapeado: `tests/10_recipes_write_tests.robot` -> `Deletar Recipe E Validar`.
+
+## Fluxos de Excecao
+### RECIPE-EX-01 - Busca textual sem resultado
+- Pre-condicoes: sessao HTTP criada; termo inexistente informado.
+- Passos: consultar `/recipes/search` com termo sem correspondencia.
+- Pos-condicoes: resposta `200` com `total=0` e `recipes=[]`.
+- Teste mapeado: `tests/10_recipes_tests.robot` -> `Buscar Recipes Sem Resultado`.
+
+### RECIPE-EX-02 - Recipe nao encontrada
+- Pre-condicoes: sessao HTTP criada; `recipe_id` numerico inexistente.
+- Passos: consultar `/recipes/999999`.
+- Pos-condicoes: resposta `404` com mensagem de nao encontrado.
+- Teste mapeado: `tests/10_recipes_tests.robot` -> `Buscar Recipe Inexistente`.
+
+### RECIPE-EX-03 - Identificador invalido barrado na camada Resource
+- Pre-condicoes: suite utiliza `Buscar Recipe Por ID`.
+- Passos: chamar a keyword com `recipe_id` nao numerico.
+- Pos-condicoes: request nao e enviado por validacao local.
+- Teste mapeado: `tests/10_recipes_tests.robot` -> `Buscar Recipe Com ID Inválido Deve Falhar Na Camada Cliente`.
+
+### RECIPE-EX-04 - Payload sem name barrado na camada Resource
+- Pre-condicoes: suite utiliza `Adicionar Recipe`.
+- Passos: tentar criar recipe com `name` vazio.
+- Pos-condicoes: payload invalido nao e enviado.
+- Teste mapeado: `tests/10_recipes_write_tests.robot` -> `Criar Recipe Sem Nome Deve Falhar Na Camada Cliente`.

@@ -1,31 +1,36 @@
 *** Settings ***
-Documentation    Suite de leitura de quotes da API DummyJSON.
-Resource    ../resources/common.resource
+Documentation    Suite de quotes cobrindo listagem, consulta individual, item aleatorio e excecoes.
 Resource    ../resources/quotes_resource.robot
 Suite Setup    Criar Sessão DummyJSON
 Test Tags    quotes    regression
 
 *** Test Cases ***
-Listar Quotes Com Sucesso
-    [Tags]    smoke    positive
-    [Documentation]    Valida a listagem de quotes.
-    ${response}    Listar Todas As Quotes    10    0
-    Resposta De Lista De Quotes Deve Ser Válida    ${response}
+Listar Quotes Com Paginação Controlada
+    [Tags]    smoke    happy-path
+    [Documentation]    Valida a listagem paginada de quotes.
+    ${response}    Listar Todas As Quotes    5    10
+    ${payload}    Resposta De Lista De Quotes Deve Ser Válida    ${response}
+    Resposta Deve Refletir Paginacao    ${payload}    5    10
 
 Buscar Quote Específica
-    [Tags]    smoke    positive
-    [Documentation]    Valida uma quote específica contra a massa local.
+    [Tags]    happy-path
+    [Documentation]    Valida uma quote especifica contra a massa local.
     ${response}    Buscar Quote Por ID    1
     Resposta De Quote Deve Corresponder À Massa    ${response}    1
 
 Buscar Quote Aleatória
-    [Tags]    positive
-    [Documentation]    Valida o retorno de uma quote aleatória.
+    [Tags]    alternative
+    [Documentation]    Valida o retorno de uma quote aleatoria.
     ${response}    Buscar Quote Aleatória
     Resposta De Quote Aleatória Deve Ser Válida    ${response}
 
 Buscar Quote Inexistente
-    [Tags]    negative
-    [Documentation]    Valida o comportamento para quote não cadastrada.
+    [Tags]    exception    negative
+    [Documentation]    Valida o comportamento para quote nao cadastrada.
     ${response}    Buscar Quote Por ID    999999
     Resposta De Quote Não Encontrada Deve Ser Válida    ${response}
+
+Buscar Quote Com ID Inválido Deve Falhar Na Camada Cliente
+    [Tags]    exception    guard
+    [Documentation]    Garante que o identificador deve ser numerico positivo.
+    Run Keyword And Expect Error    *quote_id deve ser um inteiro positivo.*    Buscar Quote Por ID    abc

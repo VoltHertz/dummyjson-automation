@@ -1,22 +1,76 @@
 # Users
 
-## Descrição Geral
-Documenta a funcionalidade de usuários da DummyJSON, cobrindo listagem, busca, pesquisa textual, validação contra massa local e operações simuladas de CRUD.
+## Escopo
+Documenta leitura e escrita simulada de usuarios, incluindo pesquisa textual e validacao defensiva de payload.
 
-## Casos de Uso
-| ID | Tipo | Caso de uso | Pré-condições | Pós-condições | Testes mapeados | Cobertura |
-| --- | --- | --- | --- | --- | --- | --- |
-| USER-01 | Positivo | Listar usuários | Sessão HTTP criada | Retorna `200` com coleção paginada de usuários | `tests/05_users_tests.robot` -> `Listar Usuários Com Sucesso` | Coberto |
-| USER-02 | Positivo | Buscar usuário por ID | Sessão HTTP criada e usuário existente na massa local | Retorna `200` com dados aderentes ao fixture | `tests/05_users_tests.robot` -> `Buscar Usuário Específico` | Coberto |
-| USER-03 | Positivo | Pesquisar usuário existente | Sessão HTTP criada | Retorna `200` com itens coerentes com o termo pesquisado | `tests/05_users_tests.robot` -> `Pesquisar Usuário Existente` | Coberto |
-| USER-04 | Negativo | Pesquisar usuário inexistente | Sessão HTTP criada | Retorna `200` com coleção vazia e `total=0` | `tests/05_users_tests.robot` -> `Pesquisar Usuário Inexistente` | Coberto |
-| USER-05 | Negativo | Buscar usuário inexistente | Sessão HTTP criada | Retorna `404` com mensagem de não encontrado | `tests/05_users_tests.robot` -> `Buscar Usuário Inexistente` | Coberto |
-| USER-06 | Positivo | Criar usuário | Sessão HTTP criada e payload válido | Retorna `200` com identificador e campos básicos do usuário | `tests/05_users_tests.robot` -> `Criar Usuário Com Sucesso` | Coberto |
-| USER-07 | Positivo | Atualizar usuário completo | Usuário criado no contexto do teste | Retorna `200` com os campos atualizados | `tests/05_users_tests.robot` -> `Atualizar Usuário Completo` | Coberto |
-| USER-08 | Positivo | Atualizar usuário parcialmente | Usuário criado no contexto do teste | Retorna `200` com o campo alterado preservando os demais | `tests/05_users_tests.robot` -> `Atualizar Usuário Parcialmente` | Coberto |
-| USER-09 | Positivo | Deletar usuário | Usuário criado no contexto do teste | Retorna `200` com `isDeleted=true` | `tests/05_users_tests.robot` -> `Deletar Usuário E Validar` | Coberto |
+## Endpoints Cobertos
+- `GET /users`
+- `GET /users/{id}`
+- `GET /users/search?q={query}`
+- `POST /users/add`
+- `PUT /users/{id}`
+- `PATCH /users/{id}`
+- `DELETE /users/{id}`
 
-## Lacunas Identificadas na Revisão
-- Antes da revisão, `Users` só aparecia em `README`, `TODO` e validação estrutural; não havia resource nem suite funcional.
-- Foram criados resource, testes positivos, negativos e mapeamento por caso de uso.
-- Situação final: sem lacunas abertas para os casos de uso documentados.
+## Fluxos Principais (Happy Path)
+### USER-HP-01 - Listar usuarios com paginacao controlada
+- Pre-condicoes: sessao HTTP criada.
+- Passos: consultar `/users` com `limit=5` e `skip=5`; validar `200`; validar estrutura.
+- Pos-condicoes: resposta contem `users`, `total`, `limit`, `skip` e campos basicos do usuario.
+- Teste mapeado: `tests/05_users_tests.robot` -> `Listar Usuários Com Paginação Controlada`.
+
+### USER-HP-02 - Buscar usuario por ID
+- Pre-condicoes: sessao HTTP criada; usuario `id=1` presente na massa local.
+- Passos: consultar `/users/1`; validar `200`; comparar com fixture local.
+- Pos-condicoes: `firstName`, `lastName`, `email` e `username` aderentes ao fixture.
+- Teste mapeado: `tests/05_users_tests.robot` -> `Buscar Usuário Específico`.
+
+## Fluxos Alternativos
+### USER-ALT-01 - Pesquisar usuario por termo textual
+- Pre-condicoes: sessao HTTP criada; termo nao vazio.
+- Passos: consultar `/users/search?q=emily`; validar `200`; verificar o termo em nome, username ou email.
+- Pos-condicoes: ao menos um usuario aderente ao termo e retornado.
+- Teste mapeado: `tests/05_users_tests.robot` -> `Pesquisar Usuário Existente`.
+
+### USER-ALT-02 - Criar usuario
+- Pre-condicoes: sessao HTTP criada; `firstName` e `lastName` validos; email em formato valido.
+- Passos: enviar `POST /users/add`.
+- Pos-condicoes: resposta contem `id`, `firstName` e `lastName` do novo usuario.
+- Teste mapeado: `tests/05_users_tests.robot` -> `Criar Usuário Com Sucesso`.
+
+### USER-ALT-03 - Atualizar usuario completo
+- Pre-condicoes: usuario criado no contexto do teste.
+- Passos: enviar `PUT /users/{id}` com nome, idade e email.
+- Pos-condicoes: resposta reflete todos os campos atualizados.
+- Teste mapeado: `tests/05_users_tests.robot` -> `Atualizar Usuário Completo`.
+
+### USER-ALT-04 - Atualizar usuario parcialmente
+- Pre-condicoes: usuario criado no contexto do teste.
+- Passos: enviar `PATCH /users/{id}` alterando apenas `age`.
+- Pos-condicoes: `age` e atualizado mantendo a identidade do usuario criado.
+- Teste mapeado: `tests/05_users_tests.robot` -> `Atualizar Usuário Parcialmente`.
+
+### USER-ALT-05 - Deletar usuario
+- Pre-condicoes: usuario criado no contexto do teste.
+- Passos: enviar `DELETE /users/{id}`.
+- Pos-condicoes: resposta contem `isDeleted=true`.
+- Teste mapeado: `tests/05_users_tests.robot` -> `Deletar Usuário E Validar`.
+
+## Fluxos de Excecao
+### USER-EX-01 - Pesquisa sem resultado
+- Pre-condicoes: sessao HTTP criada; termo inexistente informado.
+- Passos: consultar `/users/search` com termo sem correspondencia.
+- Pos-condicoes: resposta `200` com `total=0` e `users=[]`.
+- Teste mapeado: `tests/05_users_tests.robot` -> `Pesquisar Usuário Inexistente`.
+
+### USER-EX-02 - Usuario nao encontrado
+- Pre-condicoes: sessao HTTP criada; `user_id` numerico inexistente.
+- Passos: consultar `/users/999999`.
+- Pos-condicoes: resposta `404` com mensagem de nao encontrado.
+- Teste mapeado: `tests/05_users_tests.robot` -> `Buscar Usuário Inexistente`.
+
+### USER-EX-03 - Email invalido barrado na camada Resource
+- Pre-condicoes: suite utiliza `Adicionar Usuário`.
+- Passos: tentar criar usuario com email fora do formato esperado.
+- Pos-condicoes: a validacao falha antes do request HTTP.
+- Teste mapeado: `tests/05_users_tests.robot` -> `Criar Usuário Com Email Inválido Deve Falhar Na Camada Cliente`.

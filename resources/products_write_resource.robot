@@ -4,11 +4,13 @@ Resource    common.resource
 *** Keywords ***
 Gerar Título De Produto De Teste
     [Arguments]    ${prefix}=Produto Robot
-    ${suffix}    Evaluate    str(__import__("time").time_ns())[-8:]
+    ${suffix}    Generate Random String    8    [NUMBERS]
     RETURN    ${prefix} ${suffix}
 
 Montar Payload De Produto
     [Arguments]    ${title}    ${price}=${NONE}
+    Validar Texto Obrigatorio    ${title}    title
+    Validar Numero Nao Negativo    ${price}    price
     &{payload}    Create Dictionary    title=${title}
     IF    $price is not None
         Set To Dictionary    ${payload}    price=${price}
@@ -23,23 +25,26 @@ Adicionar Produto
 
 Atualizar Produto
     [Arguments]    ${id}    ${data}
+    Validar Inteiro Positivo    ${id}    product_id
     ${response}    Executar Requisição DummyJSON    PUT    /products/${id}    expected_status=any    body=${data}
     RETURN    ${response}
 
 Atualizar Produto Parcialmente
     [Arguments]    ${id}    ${data}
+    Validar Inteiro Positivo    ${id}    product_id
     ${response}    Executar Requisição DummyJSON    PATCH    /products/${id}    expected_status=any    body=${data}
     RETURN    ${response}
 
 Deletar Produto
     [Arguments]    ${id}
+    Validar Inteiro Positivo    ${id}    product_id
     ${response}    Executar Requisição DummyJSON    DELETE    /products/${id}    expected_status=any
     RETURN    ${response}
 
 Resposta De Escrita De Produto Deve Ser Válida
     [Arguments]    ${response}    ${expected_title}    ${expected_price}=${NONE}
-    Garantir Status Da Resposta    ${response}    200
-    ${payload}    Set Variable    ${response.json()}
+    Garantir Status Da Resposta Em    ${response}    200    201
+    ${payload}    Extrair Payload Da Resposta    ${response}
     Resposta Deve Conter Chaves    ${payload}    id    title
     Should Be Equal As Strings    ${payload}[title]    ${expected_title}
     IF    $expected_price is not None
@@ -49,7 +54,7 @@ Resposta De Escrita De Produto Deve Ser Válida
 Resposta De Exclusão De Produto Deve Ser Válida
     [Arguments]    ${response}    ${expected_title}
     Garantir Status Da Resposta    ${response}    200
-    ${payload}    Set Variable    ${response.json()}
+    ${payload}    Extrair Payload Da Resposta    ${response}
     Resposta Deve Conter Chaves    ${payload}    id    title    isDeleted
     Should Be True    ${payload}[isDeleted]
     Should Be Equal As Strings    ${payload}[title]    ${expected_title}

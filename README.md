@@ -1,14 +1,13 @@
-# DummyJSON Automation Project 🚀
+# DummyJSON Automation Project
 
-Projeto de automação de testes funcionais para a API [DummyJSON](https://dummyjson.com/), desenvolvido com **Robot Framework** e **RequestsLibrary**.
+Projeto de automacao de testes funcionais para a API DummyJSON, desenvolvido com **Robot Framework** e **RequestsLibrary**.
 
 ## Estrutura
-- `tests/`: Suítes de testes funcionais (positivos e negativos)
-- `resources/`: Keywords compartilhadas, configurações de API e lógica de negócio
-- `data/`: Massa de dados (JSON) extraída do repositório oficial
-- `docs/`: Documentação da API e guias
-- `.github/workflows/`: Pipeline de CI/CD
-- `scripts/`: Scripts auxiliares e ferramentas de validação
+- `tests/`: suites funcionais organizadas por dominio e por tipo de fluxo
+- `resources/`: arquitetura desacoplada `Common -> Resource -> Suite`
+- `data/`: massa de dados local usada para validacao de contrato
+- `docs/`: casos de uso completos para Auth, Products, Users, Carts, Posts, Comments, Todos, Quotes e Recipes
+- `scripts/`: utilitarios auxiliares
 
 ## Status Atual
 - ✅ Autenticação (Login)
@@ -19,21 +18,26 @@ Projeto de automação de testes funcionais para a API [DummyJSON](https://dummy
 - ✅ Todos (GET e CRUD completo)
 - ✅ Quotes (GET operations)
 - ✅ Recipes (GET e CRUD completo)
-- ✅ Validação de integridade de dados (estrutural)
-- 🔄 Relatórios detalhados do Robot Framework
-- 🔄 Execução paralela de testes
+- ✅ Validacao estrutural via camada Resource
+- ✅ Fluxos principais, alternativos e de excecao documentados
+- ✅ Guardas de validacao para payloads e identificadores invalidos
 
 ## Como Executar
 ```bash
 # Instalar dependências
 pip install -r requirements.txt
 
-# Executar todos os testes
-robot -d results tests/
+# Validar sintaxe e encadeamento das suites
+python -m robot --dryrun tests/
 
-# Gerar relatório HTML
-robot -d results --outputdir results tests/
+# Executar todos os testes com chamadas reais
+robot -d results tests/
 ```
+
+## Observacoes
+- As suites validam contratos contra a massa local em `data/`.
+- As operacoes de escrita da DummyJSON sao simuladas pela propria API.
+- Para execucao real, o ambiente precisa resolver `dummyjson.com`.
 
 ## Planejamento
 Ver `PLANNING.md` para a visão estratégica completa.

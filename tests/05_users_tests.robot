@@ -1,69 +1,71 @@
 *** Settings ***
-Documentation    Suite de leitura e escrita de usuários da API DummyJSON.
-Resource    ../resources/common.resource
+Documentation    Suite de usuarios cobrindo listagem, busca, escrita e validacao defensiva.
 Resource    ../resources/users_resource.robot
 Suite Setup    Criar Sessão DummyJSON
 Test Tags    users    regression
 
 *** Test Cases ***
-Listar Usuários Com Sucesso
-    [Tags]    smoke    positive
-    [Documentation]    Valida a listagem de usuários.
-    ${response}    Listar Todos Os Usuários    10    0
-    Resposta De Lista De Usuários Deve Ser Válida    ${response}
+Listar Usuários Com Paginação Controlada
+    [Tags]    smoke    happy-path
+    [Documentation]    Valida a listagem paginada de usuarios.
+    ${response}    Listar Todos Os Usuários    5    5
+    ${payload}    Resposta De Lista De Usuários Deve Ser Válida    ${response}
+    Resposta Deve Refletir Paginacao    ${payload}    5    5
 
 Buscar Usuário Específico
-    [Tags]    smoke    positive
-    [Documentation]    Valida um usuário específico contra a massa local.
+    [Tags]    happy-path
+    [Documentation]    Valida um usuario especifico contra a massa local.
     ${response}    Buscar Usuário Por ID    1
     Resposta De Usuário Deve Corresponder À Massa    ${response}    1
 
 Pesquisar Usuário Existente
-    [Tags]    positive
-    [Documentation]    Valida a busca de usuários por termo existente.
+    [Tags]    alternative
+    [Documentation]    Valida a pesquisa textual por usuarios.
     ${response}    Pesquisar Usuário    emily
     Resultados Da Pesquisa De Usuário Devem Conter O Termo    ${response}    emily
 
 Pesquisar Usuário Inexistente
-    [Tags]    negative
-    [Documentation]    Valida que a busca sem correspondência retorna coleção vazia.
+    [Tags]    exception    negative
+    [Documentation]    Valida a busca sem correspondencia.
     ${response}    Pesquisar Usuário    usuario_que_nao_existe_dummyjson
     Resposta Da Pesquisa De Usuário Deve Estar Vazia    ${response}
 
 Buscar Usuário Inexistente
-    [Tags]    negative
-    [Documentation]    Valida o comportamento para usuário não cadastrado.
+    [Tags]    exception    negative
+    [Documentation]    Valida o tratamento para usuario nao encontrado.
     ${response}    Buscar Usuário Por ID    999999
     Resposta De Usuário Não Encontrado Deve Ser Válida    ${response}
 
 Criar Usuário Com Sucesso
-    [Tags]    positive
-    [Documentation]    Valida a criação de um usuário com dados válidos.
+    [Tags]    alternative
+    [Documentation]    Valida a criacao de um usuario com payload valido.
     ${response}    Adicionar Usuário    Robot    User    30    robot.user@example.com
     Resposta De Escrita De Usuário Deve Ser Válida    ${response}    Robot    User    30    robot.user@example.com
 
 Atualizar Usuário Completo
-    [Tags]    positive
-    [Documentation]    Valida a atualização completa de um usuário.
-    ${create_res}    Adicionar Usuário    Old    Name    25    old.name@example.com
-    ${user_id}    Set Variable    ${create_res.json()}[id]
+    [Tags]    alternative
+    [Documentation]    Valida a atualizacao completa de um usuario.
+    ${user_id}    Set Variable    1
     ${update_data}    Montar Payload De Usuário    Novo    Nome    31    novo.nome@example.com
     ${update_res}    Atualizar Usuário    ${user_id}    ${update_data}
     Resposta De Escrita De Usuário Deve Ser Válida    ${update_res}    Novo    Nome    31    novo.nome@example.com
 
 Atualizar Usuário Parcialmente
-    [Tags]    positive
-    [Documentation]    Valida a atualização parcial de um usuário.
-    ${create_res}    Adicionar Usuário    Partial    User    29    partial.user@example.com
-    ${user_id}    Set Variable    ${create_res.json()}[id]
+    [Tags]    alternative
+    [Documentation]    Valida a atualizacao parcial de um usuario.
+    ${user_id}    Set Variable    1
     ${update_data}    Create Dictionary    age=32
     ${update_res}    Atualizar Usuário Parcialmente    ${user_id}    ${update_data}
-    Resposta De Escrita De Usuário Deve Ser Válida    ${update_res}    Partial    User    32
+    Resposta De Escrita De Usuário Deve Ser Válida    ${update_res}    Emily    Johnson    32
 
 Deletar Usuário E Validar
-    [Tags]    positive
-    [Documentation]    Valida a deleção lógica de um usuário.
-    ${create_res}    Adicionar Usuário    Delete    Me    28    delete.me@example.com
-    ${user_id}    Set Variable    ${create_res.json()}[id]
+    [Tags]    alternative
+    [Documentation]    Valida a delecao logica de um usuario.
+    ${user_id}    Set Variable    1
     ${delete_res}    Deletar Usuário    ${user_id}
-    Resposta De Exclusão De Usuário Deve Ser Válida    ${delete_res}    Delete
+    Resposta De Exclusão De Usuário Deve Ser Válida    ${delete_res}    Emily
+
+Criar Usuário Com Email Inválido Deve Falhar Na Camada Cliente
+    [Tags]    exception    guard
+    [Documentation]    Garante que emails invalidos sao bloqueados antes da chamada HTTP.
+    Run Keyword And Expect Error    *email deve possuir formato valido.*    Adicionar Usuário    Robot    User    30    email-invalido
